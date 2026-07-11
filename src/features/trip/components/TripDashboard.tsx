@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { TripData } from "../types/trip.types";
+import { TripActions } from "./TripActions";
 import { TripHeader } from "./TripHeader";
 import { TripPropertySection } from "./TripPropertySection";
 import { TripSummary } from "./TripSummary";
@@ -30,7 +31,8 @@ export function TripDashboard({ trip, propertyCount, children }: TripDashboardPr
         guestCount={trip.guestCount}
       />
       <TripSummary nights={nights} travelers={trip.guestCount} propertyCount={propertyCount} />
-      <TripPropertySection tripId={trip.id}>{children}</TripPropertySection>
+      <TripActions tripId={trip.id} />
+      <TripPropertySection>{children}</TripPropertySection>
     </article>
   );
 }

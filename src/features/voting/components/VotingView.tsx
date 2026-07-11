@@ -1,3 +1,4 @@
+import { BackToTripLink } from "@/components/layout/BackToTripLink";
 import { VotingHeader } from "./VotingHeader";
 import { VotingResultTable, type VotingResultRow } from "./VotingResultTable";
 import { VotingSummary } from "./VotingSummary";
@@ -9,14 +10,16 @@ export interface VoterStatus {
 }
 
 interface VotingViewProps {
+  tripId: string;
   tripName: string;
   voters: VoterStatus[];
   results: VotingResultRow[];
 }
 
-export function VotingView({ tripName, voters, results }: VotingViewProps) {
+export function VotingView({ tripId, tripName, voters, results }: VotingViewProps) {
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
+      <BackToTripLink tripId={tripId} className="self-start" />
       <VotingHeader tripName={tripName} />
       <VotingSummary voterCount={voters.length} />
 

@@ -37,5 +37,12 @@ export default async function VotePage({ params }: VotePageProps) {
     })
   );
 
-  return <VotingView tripName={mockTrip.name} voters={voterStatuses} results={rows} />;
+  return (
+    <VotingView
+      tripId={mockTrip.id}
+      tripName={mockTrip.name}
+      voters={voterStatuses}
+      results={rows}
+    />
+  );
 }

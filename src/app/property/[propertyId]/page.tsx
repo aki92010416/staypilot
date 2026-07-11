@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PropertyDetail, mockPropertyRepository } from "@/features/property";
+import { mockTrip } from "@/features/trip";
 
 interface PropertyDetailPageProps {
   params: Promise<{ propertyId: string }>;
@@ -13,5 +14,5 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
     notFound();
   }
 
-  return <PropertyDetail property={property} />;
+  return <PropertyDetail property={property} backToTripId={mockTrip.id} />;
 }

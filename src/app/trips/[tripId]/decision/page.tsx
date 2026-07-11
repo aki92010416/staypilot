@@ -20,7 +20,7 @@ export default async function DecisionPage({ params }: DecisionPageProps) {
   // Winner selection and tie-break rules only run once at least one
   // completed ranking vote exists.
   if (results.length === 0) {
-    return <DecisionView decision={null} />;
+    return <DecisionView tripId={mockTrip.id} decision={null} />;
   }
 
   const resolved = await Promise.all(
@@ -53,6 +53,7 @@ export default async function DecisionPage({ params }: DecisionPageProps) {
 
   return (
     <DecisionView
+      tripId={mockTrip.id}
       decision={{
         winnerName: nameById.get(decision.winnerPropertyId) ?? decision.winnerPropertyId,
         decisionReason: decision.decisionReason,

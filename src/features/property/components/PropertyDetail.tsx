@@ -1,3 +1,4 @@
+import { BackToTripLink } from "@/components/layout/BackToTripLink";
 import { formatPrice } from "@/shared/lib/format";
 import type { PropertyDetailData } from "../types/property.types";
 import { PropertyAmenities } from "./PropertyAmenities";
@@ -7,11 +8,14 @@ import { PropertyImage } from "./PropertyImage";
 
 interface PropertyDetailProps {
   property: PropertyDetailData;
+  /** Trip to navigate back to (renders the 返回旅程 link). */
+  backToTripId: string;
 }
 
-export function PropertyDetail({ property }: PropertyDetailProps) {
+export function PropertyDetail({ property, backToTripId }: PropertyDetailProps) {
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8">
+      <BackToTripLink tripId={backToTripId} className="self-start" />
       <PropertyDetailHeader
         name={property.name}
         platform={property.platform}

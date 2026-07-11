@@ -1,3 +1,4 @@
+import { BackToTripLink } from "@/components/layout/BackToTripLink";
 import type { DecisionReason } from "../types/decision.types";
 
 const REASON_LABELS: Record<DecisionReason, string> = {
@@ -13,6 +14,7 @@ interface DecisionRankingRow {
 }
 
 interface DecisionViewProps {
+  tripId: string;
   /** null = no completed ranking votes exist yet, so no recommendation can be made. */
   decision: {
     winnerName: string;
@@ -24,10 +26,11 @@ interface DecisionViewProps {
 const headerCellClass = "text-muted-foreground border-b py-2 pr-4 text-left text-sm font-medium";
 const cellClass = "border-b py-3 pr-4 text-sm";
 
-export function DecisionView({ decision }: DecisionViewProps) {
+export function DecisionView({ tripId, decision }: DecisionViewProps) {
   if (decision === null) {
     return (
       <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
+        <BackToTripLink tripId={tripId} className="self-start" />
         <header>
           <h1 className="text-3xl font-bold tracking-tight">推薦結果</h1>
         </header>
@@ -40,6 +43,7 @@ export function DecisionView({ decision }: DecisionViewProps) {
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
+      <BackToTripLink tripId={tripId} className="self-start" />
       <header className="flex flex-col gap-1">
         <h1 className="text-lg font-semibold tracking-tight">推薦住宿</h1>
         <p className="text-3xl font-bold tracking-tight">{winnerName}</p>
