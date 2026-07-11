@@ -7,5 +7,13 @@ export const mockTrip = {
   startDate: "2026-12-27",
   endDate: "2027-01-04",
   guestCount: 4,
-  propertyIds: ["kyoto-apartment", "gion-townhouse"],
+  propertyIds: [
+    "kyoto-shaw-inn",
+    "iwa-house",
+    "inoue-fruit-shop",
+    "kyotabi-villa",
+    "wakayagi-inn",
+    "kyoto-awata-hotel",
+    "kurokawa-inn",
+  ],
 } satisfies TripData;

@@ -25,9 +25,9 @@ export function PropertyFacts({
 }: PropertyFactsProps) {
   const facts = [
     { icon: Users, label: `可住 ${guestCount} 人` },
-    { icon: BedDouble, label: `${bedrooms} 間臥室` },
-    { icon: Bed, label: `${beds} 張床` },
-    { icon: ShowerHead, label: `${bathrooms} 間衛浴` },
+    { icon: BedDouble, label: bedrooms === null ? "臥室 未提供" : `${bedrooms} 間臥室` },
+    { icon: Bed, label: beds === null ? "床位 未提供" : `${beds} 張床` },
+    { icon: ShowerHead, label: bathrooms === null ? "衛浴 未提供" : `${bathrooms} 間衛浴` },
     { icon: TrainFront, label: `${stationName} · 步行 ${walkingMinutes} 分鐘` },
     { icon: LogIn, label: `入住時間 · ${checkInTime}` },
     { icon: LogOut, label: `退房時間 · ${checkOutTime}` },

@@ -14,10 +14,17 @@ export default async function VotePage({ params }: VotePageProps) {
     notFound();
   }
 
-  const [voters, results] = await Promise.all([
+  const [voters, votes, results] = await Promise.all([
     mockVotingRepository.getVoters(tripId),
+    mockVotingRepository.getVotes(tripId),
     mockVotingRepository.getResults(tripId),
   ]);
+
+  const voterStatuses = voters.map((voter) => ({
+    voterId: voter.id,
+    name: voter.name,
+    completed: votes.some((vote) => vote.voterId === voter.id),
+  }));
 
   const rows = await Promise.all(
     results.map(async (result) => {
@@ -30,5 +37,5 @@ export default async function VotePage({ params }: VotePageProps) {
     })
   );
 
-  return <VotingView tripName={mockTrip.name} voterCount={voters.length} results={rows} />;
+  return <VotingView tripName={mockTrip.name} voters={voterStatuses} results={rows} />;
 }

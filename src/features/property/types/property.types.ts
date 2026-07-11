@@ -9,14 +9,15 @@ export interface PropertyCardProps {
   platform: Platform;
   name: string;
   coverImage: string;
-  rating: number;
-  reviewCount: number;
+  /** null = not provided by the data source (displayed as 未提供). */
+  rating: number | null;
+  reviewCount: number | null;
   totalPrice: number;
   pricePerPerson: number;
   guestCount: number;
-  bedrooms: number;
-  beds: number;
-  bathrooms: number;
+  bedrooms: number | null;
+  beds: number | null;
+  bathrooms: number | null;
   stationName: string;
   walkingMinutes: number;
 }

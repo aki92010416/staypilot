@@ -21,8 +21,10 @@ export function PropertyDetailHeader({
       </p>
       <p className="flex items-center gap-1.5">
         <Star className="size-4 fill-amber-400 text-amber-400" aria-hidden="true" />
-        <span className="font-medium">{rating}</span>
-        <span className="text-muted-foreground">· {reviewCount} 則評價</span>
+        <span className="font-medium">{rating ?? "未提供"}</span>
+        {reviewCount !== null && (
+          <span className="text-muted-foreground">· {reviewCount} 則評價</span>
+        )}
       </p>
     </header>
   );

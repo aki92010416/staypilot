@@ -13,15 +13,31 @@ interface DecisionRankingRow {
 }
 
 interface DecisionViewProps {
-  winnerName: string;
-  decisionReason: DecisionReason;
-  ranking: DecisionRankingRow[];
+  /** null = no completed ranking votes exist yet, so no recommendation can be made. */
+  decision: {
+    winnerName: string;
+    decisionReason: DecisionReason;
+    ranking: DecisionRankingRow[];
+  } | null;
 }
 
 const headerCellClass = "text-muted-foreground border-b py-2 pr-4 text-left text-sm font-medium";
 const cellClass = "border-b py-3 pr-4 text-sm";
 
-export function DecisionView({ winnerName, decisionReason, ranking }: DecisionViewProps) {
+export function DecisionView({ decision }: DecisionViewProps) {
+  if (decision === null) {
+    return (
+      <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
+        <header>
+          <h1 className="text-3xl font-bold tracking-tight">推薦結果</h1>
+        </header>
+        <p className="text-muted-foreground">尚無足夠投票資料，無法產生推薦結果</p>
+      </article>
+    );
+  }
+
+  const { winnerName, decisionReason, ranking } = decision;
+
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
       <header className="flex flex-col gap-1">

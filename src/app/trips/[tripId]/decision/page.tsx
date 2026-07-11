@@ -17,6 +17,12 @@ export default async function DecisionPage({ params }: DecisionPageProps) {
 
   const results = await mockVotingRepository.getResults(tripId);
 
+  // Winner selection and tie-break rules only run once at least one
+  // completed ranking vote exists.
+  if (results.length === 0) {
+    return <DecisionView decision={null} />;
+  }
+
   const resolved = await Promise.all(
     results.map(async (result) => ({
       result,
@@ -47,9 +53,11 @@ export default async function DecisionPage({ params }: DecisionPageProps) {
 
   return (
     <DecisionView
-      winnerName={nameById.get(decision.winnerPropertyId) ?? decision.winnerPropertyId}
-      decisionReason={decision.decisionReason}
-      ranking={ranking}
+      decision={{
+        winnerName: nameById.get(decision.winnerPropertyId) ?? decision.winnerPropertyId,
+        decisionReason: decision.decisionReason,
+        ranking,
+      }}
     />
   );
 }

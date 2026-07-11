@@ -15,13 +15,30 @@ interface CompareRow {
 
 const rows: CompareRow[] = [
   { label: "平台", render: (property) => capitalize(property.platform) },
-  { label: "評分", render: (property) => `${property.rating}（${property.reviewCount} 則評價）` },
+  {
+    label: "評分",
+    render: (property) =>
+      property.rating === null
+        ? "未提供"
+        : property.reviewCount === null
+          ? `${property.rating}`
+          : `${property.rating}（${property.reviewCount} 則評價）`,
+  },
   { label: "總價格", render: (property) => formatPrice(property.totalPrice) },
   { label: "每人價格", render: (property) => formatPrice(property.pricePerPerson) },
   { label: "入住人數", render: (property) => `${property.guestCount} 人` },
-  { label: "臥室", render: (property) => `${property.bedrooms} 間` },
-  { label: "床位", render: (property) => `${property.beds} 張` },
-  { label: "衛浴", render: (property) => `${property.bathrooms} 間` },
+  {
+    label: "臥室",
+    render: (property) => (property.bedrooms === null ? "未提供" : `${property.bedrooms} 間`),
+  },
+  {
+    label: "床位",
+    render: (property) => (property.beds === null ? "未提供" : `${property.beds} 張`),
+  },
+  {
+    label: "衛浴",
+    render: (property) => (property.bathrooms === null ? "未提供" : `${property.bathrooms} 間`),
+  },
   { label: "最近車站", render: (property) => property.stationName },
   { label: "步行時間", render: (property) => `${property.walkingMinutes} 分鐘` },
   { label: "入住時間", render: (property) => property.checkInTime },
@@ -69,14 +86,14 @@ function PropertyNameLink({ property }: { property: CompareProperty }) {
 }
 
 const labelCellClass =
-  "text-muted-foreground w-40 border-b py-3 pr-4 text-left align-top text-sm font-medium";
-const valueCellClass = "border-b py-3 pr-4 align-top text-sm";
+  "text-muted-foreground bg-background sticky left-0 w-40 min-w-32 border-b py-3 pr-4 text-left align-top text-sm font-medium";
+const valueCellClass = "min-w-44 border-b py-3 pr-4 align-top text-sm";
 
 export function CompareTable({ properties }: CompareTableProps) {
   return (
     <>
-      {/* Desktop: side-by-side comparison columns */}
-      <div className="hidden md:block">
+      {/* Desktop: side-by-side comparison columns; scrolls horizontally inside this container */}
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full border-collapse">
           <caption className="sr-only">住宿比較表</caption>
           <tbody>

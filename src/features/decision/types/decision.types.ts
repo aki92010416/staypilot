@@ -12,7 +12,8 @@ export interface DecisionRankingEntry {
 export interface DecisionCandidate {
   propertyId: string;
   score: number;
-  rating: number;
+  /** null = rating not provided; a numeric rating always ranks above null. */
+  rating: number | null;
   totalPrice: number;
 }
 
