@@ -14,17 +14,17 @@ const cellClass = "border-b py-3 pr-4 text-sm";
 export function VotingResultTable({ results }: VotingResultTableProps) {
   return (
     <table className="w-full border-collapse">
-      <caption className="sr-only">Voting results ranked by Borda Count score</caption>
+      <caption className="sr-only">依波達計數法票數排名的投票結果</caption>
       <thead>
         <tr>
           <th scope="col" className={headerCellClass}>
-            Rank
+            排名
           </th>
           <th scope="col" className={headerCellClass}>
-            Property
+            房源
           </th>
           <th scope="col" className={headerCellClass}>
-            Score
+            票數
           </th>
         </tr>
       </thead>

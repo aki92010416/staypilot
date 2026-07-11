@@ -1,6 +1,6 @@
 import { Banknote, Bed, BedDouble, ShowerHead, Star, TrainFront, User, Users } from "lucide-react";
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatPrice, pluralize } from "@/shared/lib/format";
+import { formatPrice } from "@/shared/lib/format";
 import { PLATFORM_LABELS, type PropertyCardProps } from "../types/property.types";
 
 type PropertyInfoProps = Omit<PropertyCardProps, "id" | "coverImage">;
@@ -21,12 +21,12 @@ export function PropertyInfo({
 }: PropertyInfoProps) {
   const rows = [
     { icon: Banknote, label: formatPrice(totalPrice) },
-    { icon: User, label: `${formatPrice(pricePerPerson)} / person` },
-    { icon: Users, label: pluralize(guestCount, "Guest") },
-    { icon: BedDouble, label: pluralize(bedrooms, "Bedroom") },
-    { icon: Bed, label: pluralize(beds, "Bed") },
-    { icon: ShowerHead, label: pluralize(bathrooms, "Bathroom") },
-    { icon: TrainFront, label: `${stationName} · ${walkingMinutes} min walk` },
+    { icon: User, label: `${formatPrice(pricePerPerson)} / 人` },
+    { icon: Users, label: `可住 ${guestCount} 人` },
+    { icon: BedDouble, label: `${bedrooms} 間臥室` },
+    { icon: Bed, label: `${beds} 張床` },
+    { icon: ShowerHead, label: `${bathrooms} 間衛浴` },
+    { icon: TrainFront, label: `${stationName} · 步行 ${walkingMinutes} 分鐘` },
   ];
 
   return (

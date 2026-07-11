@@ -1,5 +1,5 @@
 import { CalendarDays, MapPin, Users } from "lucide-react";
-import { formatDateRange, pluralize } from "@/shared/lib/format";
+import { formatDateRange } from "@/shared/lib/format";
 import type { TripData } from "../types/trip.types";
 
 type TripHeaderProps = Pick<
@@ -21,7 +21,7 @@ export function TripHeader({ name, destination, startDate, endDate, guestCount }
       </p>
       <p className="text-muted-foreground flex items-center gap-1.5">
         <Users className="size-4" aria-hidden="true" />
-        <span>{pluralize(guestCount, "traveler")}</span>
+        <span>{guestCount} 位旅伴</span>
       </p>
     </header>
   );

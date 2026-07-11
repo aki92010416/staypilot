@@ -12,7 +12,7 @@ export default async function HomePage() {
         href="/trips/kyoto-new-year"
         className="text-sm underline underline-offset-4 hover:no-underline"
       >
-        View trip dashboard
+        查看行程
       </Link>
     </main>
   );

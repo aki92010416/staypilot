@@ -1,5 +1,4 @@
 import { Bed, BedDouble, LogIn, LogOut, ShowerHead, TrainFront, Users } from "lucide-react";
-import { pluralize } from "@/shared/lib/format";
 import type { PropertyDetailData } from "../types/property.types";
 
 type PropertyFactsProps = Pick<
@@ -25,13 +24,13 @@ export function PropertyFacts({
   checkOutTime,
 }: PropertyFactsProps) {
   const facts = [
-    { icon: Users, label: pluralize(guestCount, "Guest") },
-    { icon: BedDouble, label: pluralize(bedrooms, "Bedroom") },
-    { icon: Bed, label: pluralize(beds, "Bed") },
-    { icon: ShowerHead, label: pluralize(bathrooms, "Bathroom") },
-    { icon: TrainFront, label: `${stationName} · ${walkingMinutes} min walk` },
-    { icon: LogIn, label: `Check-in · ${checkInTime}` },
-    { icon: LogOut, label: `Check-out · ${checkOutTime}` },
+    { icon: Users, label: `可住 ${guestCount} 人` },
+    { icon: BedDouble, label: `${bedrooms} 間臥室` },
+    { icon: Bed, label: `${beds} 張床` },
+    { icon: ShowerHead, label: `${bathrooms} 間衛浴` },
+    { icon: TrainFront, label: `${stationName} · 步行 ${walkingMinutes} 分鐘` },
+    { icon: LogIn, label: `入住時間 · ${checkInTime}` },
+    { icon: LogOut, label: `退房時間 · ${checkOutTime}` },
   ];
 
   return (

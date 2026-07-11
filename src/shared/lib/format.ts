@@ -16,10 +16,10 @@ export function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
+const dateFormatter = new Intl.DateTimeFormat("zh-TW", {
   year: "numeric",
+  month: "long",
+  day: "numeric",
   timeZone: "UTC",
 });
 

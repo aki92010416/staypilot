@@ -1,5 +1,4 @@
 import { House, Moon, Users } from "lucide-react";
-import { pluralize } from "@/shared/lib/format";
 
 interface TripSummaryProps {
   nights: number;
@@ -9,9 +8,9 @@ interface TripSummaryProps {
 
 export function TripSummary({ nights, travelers, propertyCount }: TripSummaryProps) {
   const stats = [
-    { icon: Moon, label: pluralize(nights, "night") },
-    { icon: Users, label: pluralize(travelers, "traveler") },
-    { icon: House, label: pluralize(propertyCount, "property", "properties") },
+    { icon: Moon, label: `${nights} 晚` },
+    { icon: Users, label: `${travelers} 位旅伴` },
+    { icon: House, label: `${propertyCount} 間房源` },
   ];
 
   return (

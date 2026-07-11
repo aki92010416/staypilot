@@ -27,9 +27,9 @@ export function PropertyDetail({ property }: PropertyDetailProps) {
       <section>
         <p className="text-2xl font-semibold">
           {formatPrice(property.totalPrice)}{" "}
-          <span className="text-muted-foreground text-base font-normal">total</span>
+          <span className="text-muted-foreground text-base font-normal">總價格</span>
         </p>
-        <p className="text-muted-foreground">{formatPrice(property.pricePerPerson)} per person</p>
+        <p className="text-muted-foreground">每人價格 {formatPrice(property.pricePerPerson)}</p>
       </section>
 
       <PropertyFacts
@@ -44,7 +44,7 @@ export function PropertyDetail({ property }: PropertyDetailProps) {
       />
 
       <section>
-        <h2 className="text-lg font-semibold">Description</h2>
+        <h2 className="text-lg font-semibold">房源介紹</h2>
         <p className="text-muted-foreground mt-3">{property.description}</p>
       </section>
 
@@ -57,7 +57,7 @@ export function PropertyDetail({ property }: PropertyDetailProps) {
           rel="noopener noreferrer"
           className="font-medium underline underline-offset-4 hover:no-underline"
         >
-          View original listing
+          查看原始房源
         </a>
       </section>
     </article>

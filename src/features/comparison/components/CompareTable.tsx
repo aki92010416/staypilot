@@ -14,21 +14,21 @@ interface CompareRow {
 }
 
 const rows: CompareRow[] = [
-  { label: "Platform", render: (property) => capitalize(property.platform) },
-  { label: "Rating", render: (property) => `${property.rating} (${property.reviewCount})` },
-  { label: "Total price", render: (property) => formatPrice(property.totalPrice) },
-  { label: "Price per person", render: (property) => formatPrice(property.pricePerPerson) },
-  { label: "Guests", render: (property) => property.guestCount },
-  { label: "Bedrooms", render: (property) => property.bedrooms },
-  { label: "Beds", render: (property) => property.beds },
-  { label: "Bathrooms", render: (property) => property.bathrooms },
-  { label: "Nearest station", render: (property) => property.stationName },
-  { label: "Walking time", render: (property) => `${property.walkingMinutes} min` },
-  { label: "Check-in", render: (property) => property.checkInTime },
-  { label: "Check-out", render: (property) => property.checkOutTime },
-  { label: "Location", render: (property) => property.location },
+  { label: "平台", render: (property) => capitalize(property.platform) },
+  { label: "評分", render: (property) => `${property.rating}（${property.reviewCount} 則評價）` },
+  { label: "總價格", render: (property) => formatPrice(property.totalPrice) },
+  { label: "每人價格", render: (property) => formatPrice(property.pricePerPerson) },
+  { label: "入住人數", render: (property) => `${property.guestCount} 人` },
+  { label: "臥室", render: (property) => `${property.bedrooms} 間` },
+  { label: "床位", render: (property) => `${property.beds} 張` },
+  { label: "衛浴", render: (property) => `${property.bathrooms} 間` },
+  { label: "最近車站", render: (property) => property.stationName },
+  { label: "步行時間", render: (property) => `${property.walkingMinutes} 分鐘` },
+  { label: "入住時間", render: (property) => property.checkInTime },
+  { label: "退房時間", render: (property) => property.checkOutTime },
+  { label: "位置", render: (property) => property.location },
   {
-    label: "Amenities",
+    label: "設施",
     render: (property) => (
       <ul className="flex flex-col gap-1">
         {property.amenities.map((amenity) => (
@@ -78,11 +78,11 @@ export function CompareTable({ properties }: CompareTableProps) {
       {/* Desktop: side-by-side comparison columns */}
       <div className="hidden md:block">
         <table className="w-full border-collapse">
-          <caption className="sr-only">Accommodation comparison</caption>
+          <caption className="sr-only">住宿比較表</caption>
           <tbody>
             <tr>
               <th scope="row" className={labelCellClass}>
-                Cover image
+                封面照片
               </th>
               {properties.map((property) => (
                 <td key={property.id} className={valueCellClass}>
@@ -92,7 +92,7 @@ export function CompareTable({ properties }: CompareTableProps) {
             </tr>
             <tr>
               <th scope="row" className={labelCellClass}>
-                Property name
+                房源名稱
               </th>
               {properties.map((property) => (
                 <td key={property.id} className={valueCellClass}>
