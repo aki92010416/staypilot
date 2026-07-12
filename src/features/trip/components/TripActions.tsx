@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { ClipboardPaste } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/shared/lib/utils";
@@ -16,12 +16,9 @@ export function TripActions({ tripId }: TripActionsProps) {
 
   return (
     <nav aria-label="行程主要操作" className="flex flex-wrap gap-2">
-      <Link
-        href={`/trips/${tripId}/add-property`}
-        className={cn(buttonVariants({ variant: "default" }))}
-      >
-        <Plus aria-hidden="true" />
-        新增住宿
+      <Link href={`/trips/${tripId}/import`} className={cn(buttonVariants({ variant: "default" }))}>
+        <ClipboardPaste aria-hidden="true" />
+        貼上 Airbnb 房源
       </Link>
       {actions.map(({ href, label }) => (
         <Link key={href} href={href} className={cn(buttonVariants({ variant: "outline" }))}>
